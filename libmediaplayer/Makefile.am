@@ -44,11 +44,13 @@ AM_CXXFLAGS += -I${top_srcdir}/anycas -std=c++17
 endif
 
 lib_LTLIBRARIES = libmediaplayer.la
-libmediaplayer_la_LDFLAGS = -lrdkloggers -llog4c -lrmfosal
+libmediaplayer_la_LDFLAGS = -lrdkloggers -llog4c -lrmfosal -lrmfosalutils
 
 if ENABLE_EXTERNAL_CAS
-libmediaplayer_la_LDFLAGS += -ljsoncpp -lrmfosalutils
-else
+libmediaplayer_la_LDFLAGS += -ljsoncpp -ljansson
+endif
+
+if ENABLE_IPPVSRC
 libmediaplayer_la_LDFLAGS += -lcanh
 endif
 
@@ -59,11 +61,18 @@ else
 libmediaplayer_la_SOURCES = libmediaplayer.cpp
 endif
 
-if ENABLE_EXTERNAL_CAS
-libmediaplayer_la_LIBADD = ${top_builddir}/core/librmfbase.la ${top_builddir}/init/librmfinit.la ${top_builddir}/mediaplayersink/libmediaplayersink.la ${top_builddir}/qamsource/main/libqamsrc.la $(abs_top_builddir)/anycas/libanycas.la
-else
-libmediaplayer_la_LIBADD = ${top_builddir}/core/librmfbase.la ${top_builddir}/init/librmfinit.la ${top_builddir}/mediaplayersink/libmediaplayersink.la ${top_builddir}/qamsource/main/libqamsrc.la ${top_builddir}/sdv/configuration/librmfsdvconfiguration.la ${top_builddir}/sdv/discovery/librmfsdvdiscovery.la ${top_builddir}/qamsource/sdv/libsdvsectionfilter.la
+
+libmediaplayer_la_LIBADD = ${top_builddir}/core/librmfbase.la ${top_builddir}/init/librmfinit.la ${top_builddir}/mediaplayersink/libmediaplayersink.la ${top_builddir}/qamsource/main/libqamsrc.la 
+
+if ENABLE_SDV
+libmediaplayer_la_LIBADD += ${top_builddir}/sdv/configuration/librmfsdvconfiguration.la ${top_builddir}/sdv/discovery/librmfsdvdiscovery.la ${top_builddir}/qamsource/sdv/libsdvsectionfilter.la
 endif
+
+
+if ENABLE_EXTERNAL_CAS
+libmediaplayer_la_LIBADD += $(abs_top_builddir)/anycas/libanycas.la
+endif
+
 
 EXTRA_DIST = libmediaplayer.h
 
