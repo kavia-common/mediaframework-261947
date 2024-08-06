@@ -49,7 +49,6 @@
 #include "libIBus.h"
 #include "libIBusDaemon.h"
 #include "pwrMgr.h"
-#include "irMgr.h"
 #include "sysMgr.h"
 #endif
 
